@@ -56,4 +56,14 @@ describe("TokenTrim Cost Engine", () => {
     // $25 input cost × 30% repeated prefix × 80% non-batch × 90% assumption.
     expect(calculateCacheSavings(sampleWorkload)).toBeCloseTo(5.4);
   });
+  it("caps batch eligibility at 100 percent", () => {
+  const workload = {
+    ...sampleWorkload,
+    batchEligiblePercent: 150,
+  };
+
+  const result = calculateBatchSavings(workload);
+
+  expect(result.batchSavings).toBeCloseTo(37.5);
+});
 });
