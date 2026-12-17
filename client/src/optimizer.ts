@@ -128,3 +128,63 @@ export function optimizeWorkload(
 export function optimizeWorkloads(workloads: CostWorkload[]) {
   return workloads.map(optimizeWorkload);
 }
+export type ModelAlternative = {
+  provider: string;
+  model: string;
+  monthlyCost: number;
+  monthlySavings: number;
+  annualSavings: number;
+};
+
+export function getTopModelAlternatives(
+  workload: CostWorkload
+): ModelAlternative[] {
+  const currentModel = models.find(
+    (model) =>
+      model.provider === workload.provider &&
+      model.name === workload.model
+  );
+
+  if (!currentModel) return [];
+
+  const currentCost = calculateWorkloadCost(workload);
+
+  const tierRank = {
+    flagship: 3,
+    mid: 2,
+    small: 1,
+  };
+
+  const minimumTier = {
+    high: 3,
+    medium: 2,
+    low: 1,
+  }[workload.qualityRequirement ?? "medium"];
+
+  return models
+    .filter(
+      (model) =>
+        model.id !== currentModel.id &&
+        tierRank[model.tier] >= minimumTier
+    )
+    .map((model) => {
+      const monthlyCost = calculateWorkloadCost({
+        ...workload,
+        provider: model.provider,
+        model: model.name,
+      });
+
+      const monthlySavings = currentCost - monthlyCost;
+
+      return {
+        provider: model.provider,
+        model: model.name,
+        monthlyCost,
+        monthlySavings,
+        annualSavings: monthlySavings * 12,
+      };
+    })
+    .filter((alternative) => alternative.monthlySavings > 0)
+    .sort((a, b) => a.monthlyCost - b.monthlyCost)
+    .slice(0, 3);
+}

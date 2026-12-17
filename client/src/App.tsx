@@ -1,6 +1,9 @@
 
 import { useEffect, useState } from "react";
-import { optimizeWorkloads } from "./optimizer";
+import {
+  optimizeWorkloads,
+  getTopModelAlternatives,
+} from "./optimizer";
 import {
   ResponsiveContainer,
   BarChart,
@@ -76,14 +79,15 @@ function App() {
       if (!saved) return initialWorkloads;
 
       const parsed = JSON.parse(saved);
-
-      return parsed.map((item: Partial<Workload>) => ({
-        ...initialWorkloads[0],
-        ...item,
-        task: item.task ?? "General AI task",
-        qualityRequirement: item.qualityRequirement ?? "medium",
-        repeatedPrefixPercent: item.repeatedPrefixPercent ?? 0,
-      }));
+return parsed.map((item: Partial<Workload>) => ({
+  ...initialWorkloads[0],
+  ...item,
+  task: item.task ?? "General AI task",
+  qualityRequirement: item.qualityRequirement ?? "medium",
+  repeatedPrefixPercent: item.repeatedPrefixPercent ?? 0,
+  batchEligiblePercent: item.batchEligiblePercent ?? 0,
+}));
+      
     } catch {
       return initialWorkloads;
     }
@@ -148,7 +152,11 @@ const currentCost = calculateTotalCost(workloads);
 const batchSavings = calculateTotalBatchSavings(workloads);
 const cacheSavings = calculateTotalCacheSavings(workloads);
   const optimizationResults = optimizeWorkloads(workloads);
-
+const topAlternatives = workloads.map((workload) => ({
+  workloadId: workload.id,
+  workloadName: workload.name,
+  alternatives: getTopModelAlternatives(workload),
+}));
   const savings = optimizationResults.reduce(
     (total, result) => total + result.monthlySavings,
     0
@@ -385,6 +393,64 @@ const cacheSavings = calculateTotalCacheSavings(workloads);
       </tfoot>
     </table>
   </div>
+</section>
+<section className="panel">
+  <div className="panel-header">
+    <div>
+      <h2>Top 3 Model Alternatives</h2>
+      <p>
+        Compare lower-cost models that meet your selected quality tier.
+        Estimates use the configured model prices.
+      </p>
+    </div>
+  </div>
+
+  {topAlternatives.map((item) => (
+    <div key={item.workloadId} style={{ marginBottom: "24px" }}>
+      <h3>{item.workloadName}</h3>
+
+      {item.alternatives.length === 0 ? (
+        <p>No cheaper alternatives found for this quality tier.</p>
+      ) : (
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+            <thead>
+              <tr>
+                <th style={{ textAlign: "left", padding: "10px" }}>Provider</th>
+                <th style={{ textAlign: "left", padding: "10px" }}>Model</th>
+                <th style={{ textAlign: "right", padding: "10px" }}>Monthly Cost</th>
+                <th style={{ textAlign: "right", padding: "10px" }}>Monthly Savings</th>
+                <th style={{ textAlign: "right", padding: "10px" }}>Annual Savings</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {item.alternatives.map((alternative) => (
+                <tr key={`${alternative.provider}-${alternative.model}`}>
+                  <td style={{ padding: "10px" }}>{alternative.provider}</td>
+                  <td style={{ padding: "10px" }}>{alternative.model}</td>
+                  <td style={{ textAlign: "right", padding: "10px" }}>
+                    {formatCurrency(alternative.monthlyCost)}
+                  </td>
+                  <td style={{ textAlign: "right", padding: "10px", color: "#15966a" }}>
+                    {formatCurrency(alternative.monthlySavings)}
+                  </td>
+                  <td style={{ textAlign: "right", padding: "10px", color: "#15966a" }}>
+                    {formatCurrency(alternative.annualSavings)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  ))}
+
+  <p style={{ color: "#8791a2", fontSize: "12px" }}>
+    Model quality tiers are manually assigned estimates, not verified benchmark results.
+    Validate model output quality before switching.
+  </p>
 </section>
 
         <section className="panel">

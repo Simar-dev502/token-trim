@@ -2,7 +2,9 @@
 
 ## 1. Testing Overview
 
-TokenTrim uses Vitest for unit testing. The tests cover the deterministic cost engine and JSON schema validation for structured workload intake.
+TokenTrim uses Vitest for unit testing. The tests cover the deterministic cost engine and Zod schema validation for structured workload intake.
+
+Testing is focused on the frontend calculation and validation logic.
 
 ## 2. Cost Engine Tests
 
@@ -24,7 +26,12 @@ TokenTrim uses Vitest for unit testing. The tests cover the deterministic cost e
 
 **Important:** These are schema-validation tests. They do not test a live LLM API or actual AI-generated responses.
 
-## 4. Running Tests
+## 4. Test Files
+
+- `client/src/costEngine.test.ts` – Cost calculation and savings tests.
+- `client/src/intakeSchema.test.ts` – Structured workload schema validation tests.
+
+## 5. Running Tests
 
 From the `client` directory, run:
 
@@ -32,13 +39,25 @@ From the `client` directory, run:
 npm run test -- --run
 ```
 
-## 5. Test Results
+To verify the production build, run:
 
-Latest local test run: **8 tests passed**.
+```bash
+npm run build
+```
 
-## 6. Limitations
+## 6. Test Results
+
+Latest local test run:
+- Test files passed: 2
+- Individual tests passed: 8
+- Failed tests: 0
+
+Latest production build check: Successful.
+
+## 7. Limitations
 
 - No live LLM integration is currently configured.
 - No external provider API calls are tested.
 - Pricing values and optimization discounts are illustrative and require verification.
 - Tests cover the current frontend cost and validation logic, not production infrastructure.
+- Model recommendation quality has not been validated against independent benchmarks.
