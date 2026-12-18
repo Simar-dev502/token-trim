@@ -419,29 +419,55 @@ const topAlternatives = workloads.map((workload) => ({
               <tr>
                 <th style={{ textAlign: "left", padding: "10px" }}>Provider</th>
                 <th style={{ textAlign: "left", padding: "10px" }}>Model</th>
+                <th style={{ textAlign: "left", padding: "10px" }}>Status</th>
+                <th style={{ textAlign: "left", padding: "10px" }}>Pricing</th>
                 <th style={{ textAlign: "right", padding: "10px" }}>Monthly Cost</th>
                 <th style={{ textAlign: "right", padding: "10px" }}>Monthly Savings</th>
                 <th style={{ textAlign: "right", padding: "10px" }}>Annual Savings</th>
               </tr>
             </thead>
+              <tbody>
+  {item.alternatives.map((alternative) => {
+    const modelInfo = models.find(
+      (model) =>
+        model.provider === alternative.provider &&
+        model.name === alternative.model
+    );
 
-            <tbody>
-              {item.alternatives.map((alternative) => (
-                <tr key={`${alternative.provider}-${alternative.model}`}>
-                  <td style={{ padding: "10px" }}>{alternative.provider}</td>
-                  <td style={{ padding: "10px" }}>{alternative.model}</td>
-                  <td style={{ textAlign: "right", padding: "10px" }}>
-                    {formatCurrency(alternative.monthlyCost)}
-                  </td>
-                  <td style={{ textAlign: "right", padding: "10px", color: "#15966a" }}>
-                    {formatCurrency(alternative.monthlySavings)}
-                  </td>
-                  <td style={{ textAlign: "right", padding: "10px", color: "#15966a" }}>
-                    {formatCurrency(alternative.annualSavings)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
+    return (
+      <tr key={`${alternative.provider}-${alternative.model}`}>
+        <td style={{ padding: "10px" }}>
+          {alternative.provider}
+        </td>
+
+        <td style={{ padding: "10px" }}>
+          {alternative.model}
+        </td>
+
+        <td style={{ padding: "10px" }}>
+          {modelInfo?.status === "current" ? "Current" : "Legacy"}
+        </td>
+
+        <td style={{ padding: "10px" }}>
+          {modelInfo?.pricingVerified ? "Verified" : "Unverified"}
+        </td>
+
+        <td style={{ textAlign: "right", padding: "10px" }}>
+          {formatCurrency(alternative.monthlyCost)}
+        </td>
+
+        <td style={{ textAlign: "right", padding: "10px", color: "#15966a" }}>
+          {formatCurrency(alternative.monthlySavings)}
+        </td>
+
+        <td style={{ textAlign: "right", padding: "10px", color: "#15966a" }}>
+          {formatCurrency(alternative.annualSavings)}
+        </td>
+      </tr>
+    );
+  })}
+</tbody>
+           
           </table>
         </div>
       )}
