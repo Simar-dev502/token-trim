@@ -4,7 +4,7 @@
 
 TokenTrim uses Vitest for unit testing. The tests cover the deterministic cost engine and Zod schema validation for structured workload intake.
 
-Testing is focused on the frontend calculation and validation logic.
+Testing is focused on frontend calculation and validation logic.
 
 ## 2. Cost Engine Tests
 
@@ -48,6 +48,7 @@ npm run build
 ## 6. Test Results
 
 Latest local test run:
+
 - Test files passed: 2
 - Individual tests passed: 8
 - Failed tests: 0
