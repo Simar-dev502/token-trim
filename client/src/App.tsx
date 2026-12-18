@@ -29,7 +29,7 @@ import {
   calculateTotalCacheSavings,
 } from "./costEngine";
 import "./App.css";
-
+import LeadForm from "./LeadForm";
 type Workload = {
   batchEligiblePercent: number;
   id: number;
@@ -685,7 +685,7 @@ const topAlternatives = workloads.map((workload) => ({
             </button>
           </div>
         </section>
-
+<LeadForm />
         <footer>
           TokenTrim · LLM Cost Intelligence · Estimates use the configured
           pricing catalog.
