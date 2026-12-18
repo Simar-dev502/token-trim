@@ -1,120 +1,209 @@
-# TokenTrim – LLM Cost Optimizer
+# TokenTrim — LLM Cost Optimizer
 
 **Estimate your LLM spending. Discover smarter ways to reduce costs.**
 
-TokenTrim is a React and TypeScript-based web application that helps users estimate monthly Large Language Model (LLM) API costs, compare model prices and explore potential cost-saving opportunities.
+TokenTrim is a web-based LLM Cost Optimizer built with React, TypeScript, and Express. It helps users estimate monthly LLM API costs, compare configured models, manage workloads, and explore potential cost-saving opportunities.
 
 ## Features
 
-- **Multi-provider model catalog:** Compare configured models from OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek and Groq.
-- **Workload management:** Add, edit and delete workloads.
-- **Cost calculation:** Estimate monthly input and output token costs.
-- **Model optimization:** Identify cheaper lower-tier models based on configured pricing and quality-tier requirements.
-- **Batch processing estimate:** Calculate illustrative savings for batch-eligible requests.
-- **Prompt caching estimate:** Estimate potential savings from repeated prompt prefixes.
-- **Cost breakdown:** Compare current and recommended costs for individual workloads.
-- **Visual comparison:** View current and optimized costs using charts.
-- **Local persistence:** Save workload configurations in browser LocalStorage.
-- **Automated tests:** Verify core cost-engine calculations using Vitest.
-- **Continuous integration:** Run tests and production builds through GitHub Actions.
+### Cost Optimization
+- Multi-provider model catalog covering OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and Groq.
+- Monthly input and output token cost calculations.
+- Model recommendations based on configured pricing and quality tiers.
+- Illustrative batch processing and prompt caching savings.
+- Monthly cost breakdown and visual cost comparison charts.
+
+### Workload Management
+- Add, edit, and delete workloads.
+- Configure request volume, token usage, task type, quality requirements, and optimization eligibility.
+- Save workload configurations using browser LocalStorage.
+
+### Backend and Lead API
+- Express and TypeScript backend.
+- REST API for contact form submissions.
+- Zod-based input validation.
+- API rate limiting.
+- Security middleware using Helmet.
+- CORS configuration.
+- Backend health-check endpoint.
+- React contact form connected to the backend API.
+
+### Testing and Build
+- Eight automated tests using Vitest.
+- Cost-engine and intake-schema validation tests.
+- TypeScript production builds.
+- GitHub Actions CI workflow.
 
 ## Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| React | User interface |
-| TypeScript | Application logic and type safety |
-| Vite | Development and build tool |
-| CSS | Styling |
-| Recharts | Cost comparison charts |
+| React | Frontend user interface |
+| TypeScript | Type safety and application logic |
+| Vite | Frontend development and build |
+| CSS | Application styling |
+| Recharts | Cost visualization |
 | Lucide React | Icons |
-| Vitest | Unit testing |
-| LocalStorage | Browser-based persistence |
+| Express.js | Backend REST API |
+| Zod | Input and schema validation |
+| Helmet | Backend security headers |
+| express-rate-limit | API rate limiting |
+| Vitest | Automated testing |
+| LocalStorage | Browser-based workload persistence |
 | GitHub Actions | Continuous integration |
 
 ## Project Structure
 
 ```text
 token-trim/
-│
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
-│
 ├── client/
 │   ├── src/
 │   │   ├── data/
 │   │   │   └── models.ts
 │   │   ├── App.tsx
 │   │   ├── App.css
+│   │   ├── LeadForm.tsx
 │   │   ├── costEngine.ts
 │   │   ├── costEngine.test.ts
-│   │   ├── optimizer.ts
-│   │   └── main.tsx
-│   ├── package.json
-│   └── index.html
-│
-├── README.md
+│   │   ├── intakeSchema.ts
+│   │   ├── intakeSchema.test.ts
+│   │   └── optimizer.ts
+│   └── package.json
+├── server/
+│   ├── src/
+│   │   ├── db.ts
+│   │   ├── index.ts
+│   │   ├── leads.ts
+│   │   └── leadSchema.ts
+│   ├── .env.example
+│   └── package.json
 ├── ARCHITECTURE.md
+├── BUILD_LOG.md
+├── CUSTOMER_CONVERSATIONS.md
+├── GTM.md
+├── LANDING_COPY.md
+├── METRICS.md
 ├── MODEL_TIERS.md
-└── PRICING_SOURCES.md
+├── PRICING_SOURCES.md
+├── PROMPTS.md
+├── README.md
+├── RETRO.md
+├── TESTS.md
+└── UNIT_ECONOMICS.md
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 24 or compatible supported version
+- Node.js
 - npm
 - Git
 
-### Installation
-
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Simar-dev502/token-trim.git
+cd token-trim
 ```
 
-Navigate to the client directory:
+### 2. Start the frontend
 
 ```bash
-cd token-trim/client
+cd client
+npm install
+npm run dev
 ```
 
-Install dependencies:
+Open the URL displayed in your terminal, usually:
+
+```text
+http://localhost:5173
+```
+
+### 3. Start the backend
+
+Open a second terminal:
 
 ```bash
+cd token-trim/server
 npm install
 ```
 
-Start the development server:
+Create your local environment file using the example:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure the required environment values in `server/.env`.
+
+Start the backend:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal, usually:
+The backend normally runs at:
 
-`http://localhost:5173`
+```text
+http://localhost:5000
+```
+
+### 4. Verify the backend
+
+Open:
+
+```text
+http://localhost:5000/api/health
+```
+
+Expected response:
+
+```json
+{
+  "success": true,
+  "message": "TokenTrim API is running",
+  "environment": "development"
+}
+```
 
 ## Running Tests
 
-Run the automated tests:
+From the client directory:
 
 ```bash
 npm run test -- --run
 ```
 
-Build the application:
+Expected current result:
+
+- Cost engine tests: 6 passed.
+- Intake schema tests: 2 passed.
+- Total: 8 passed.
+
+## Production Builds
+
+Frontend:
 
 ```bash
+cd client
+npm run build
+```
+
+Backend:
+
+```bash
+cd server
 npm run build
 ```
 
 ## Cost Calculation
 
-TokenTrim calculates estimated monthly costs using:
+TokenTrim estimates monthly costs using:
 
 **Input Cost**
 
@@ -128,31 +217,33 @@ Requests × Output Tokens × Output Price / 1,000,000
 
 Input Cost + Output Cost
 
-All token prices are configured in USD per million tokens.
+All configured token prices are expressed in USD per million tokens.
 
 ## Optimization Methodology
 
-The prototype currently uses deterministic pricing and tier-based rules.
+The application currently uses deterministic pricing calculations and tier-based recommendation rules.
 
-- Model switching compares cheaper models from the same provider.
+- Model switching compares configured models.
 - Quality requirements determine the minimum permitted model tier.
 - Batch processing uses an illustrative 50% discount assumption.
 - Prompt caching uses an illustrative 90% discount assumption.
-- Batch and cache estimates are displayed separately from model-switching savings to avoid double counting.
+- Batch and caching estimates are calculated separately to avoid double counting.
 
-These assumptions are estimates, not guaranteed provider discounts.
+These are configurable estimates, not guaranteed provider discounts.
 
 ## Current Limitations
 
-TokenTrim is currently a frontend prototype.
+TokenTrim is a working development prototype, not yet a production-ready service.
 
+- Model pricing requires independent verification against official provider sources.
+- Model tiers are manually configured and are not benchmark-validated.
+- Batch and caching discounts use illustrative assumptions.
 - Workloads are saved in browser LocalStorage.
-- No production database or backend is connected.
-- Natural-language LLM intake is not implemented.
-- Lead capture and transactional email are not implemented.
+- Lead submissions are validated by the backend but are not permanently stored in a database.
+- Transactional email delivery is not implemented.
+- Natural-language workload intake is not connected to a live LLM API.
 - Public shareable reports are not implemented.
-- Configured pricing values require verification against current official provider pricing.
-- Model tiers are simplified classifications, not independently verified quality benchmarks.
+- Production deployment and end-to-end production testing are pending.
 
 ## Pricing References
 
@@ -169,21 +260,21 @@ See [PRICING_SOURCES.md](PRICING_SOURCES.md) for pricing assumptions and limitat
 
 ## Future Improvements
 
-- Backend and database integration.
+- Persistent database integration.
 - LLM-powered natural-language workload intake.
-- Schema validation and inferred-value review.
-- Provider-specific batch and cached-input pricing.
-- Benchmark-backed model recommendations.
-- Secure lead capture and email notifications.
-- Shareable cost optimization reports.
-- Rate limiting and usage protection.
+- Verified model benchmarks and pricing.
+- Transactional email notifications.
+- Public shareable cost reports.
+- Production deployment.
+- Improved frontend performance and integration testing.
 
 ## Author
 
 **Simarjeet Kaur**
 
 - GitHub: [Simar-dev502](https://github.com/Simar-dev502)
+- LinkedIn: [Simarjeet Kaur](https://www.linkedin.com/in/simarjeet-kaur-734b3729b/)
 
 ---
 
-*TokenTrim – LLM Cost Intelligence*
+*TokenTrim — LLM Cost Intelligence*

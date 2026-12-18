@@ -1,143 +1,230 @@
-# TokenTrim - System Architecture
+# TokenTrim — System Architecture
 
 ## 1. Overview
 
-TokenTrim is a web-based LLM Cost Optimizer prototype.
+TokenTrim is a web-based LLM Cost Optimizer built using React, TypeScript, and Express.
 
-It helps users estimate LLM API spending, compare model costs and identify possible cost-saving opportunities through workload analysis and model recommendations.
+It helps users estimate monthly LLM API spending, compare configured model costs, manage workloads, and explore potential cost-saving opportunities.
+
+The application contains a frontend dashboard, a deterministic cost calculation engine, an optimization module, and a backend API for contact form submissions.
 
 ## 2. Technology Stack
 
 | Layer | Technology |
 |---|---|
 | Frontend | React |
-| Language | TypeScript |
+| Programming Language | TypeScript |
 | Build Tool | Vite |
 | Styling | CSS |
 | Charts | Recharts |
 | Icons | Lucide React |
+| Backend | Node.js and Express |
+| API Validation | Zod |
+| Security Headers | Helmet |
+| API Rate Limiting | express-rate-limit |
+| Cross-Origin Requests | CORS |
 | Testing | Vitest |
-| Schema Validation | Zod |
-| Data Persistence | Browser LocalStorage |
+| Workload Persistence | Browser LocalStorage |
 | CI | GitHub Actions |
 
 ## 3. High-Level Architecture
 
-User
-  |
-  v
-React Dashboard (App.tsx)
-  |
-  +---- Workload Configuration
-  |
-  +---- Cost Engine (costEngine.ts)
-  |       |
-  |       +---- Model Pricing Catalog
-  |       +---- Batch Savings Estimate
-  |       +---- Cache Savings Estimate
-  |
-  +---- Optimizer (optimizer.ts)
-  |       |
-  |       +---- Model Tier Filtering
-  |       +---- Quality Requirement
-  |       +---- Top 3 Model Alternatives
-  |       +---- Monthly and Annual Savings
-  |
-  +---- Cost Breakdown and Charts
-  |
-  +---- LocalStorage Persistence
+```text
+                         USER
+                           |
+                           v
+                  REACT FRONTEND
+                      App.tsx
+                           |
+          +----------------+----------------+
+          |                |                |
+          v                v                v
+    Workload Form     Cost Engine       Lead Form
+          |           costEngine.ts    LeadForm.tsx
+          |                |                |
+          v                v                v
+     Model Catalog     Optimizer       HTTP POST Request
+     models.ts         optimizer.ts          |
+                           |                 v
+                           |          EXPRESS BACKEND
+                           |             server/
+                           |                 |
+                           |        +--------+--------+
+                           |        |        |        |
+                           |        v        v        v
+                           |      Zod    Rate Limit  Helmet
+                           |        |
+                           |        v
+                           |    Lead API
+                           |    /api/leads
+                           |
+                           v
+                  Cost Results and Charts
 
-## 4. Main Modules
+             WORKLOAD DATA → BROWSER LOCALSTORAGE
+```
+
+## 4. Main Frontend Modules
 
 ### App.tsx
 
 Responsible for:
-- Dashboard interface
-- Workload creation and deletion
-- Provider and model selection
-- Quality requirement selection
-- Workload persistence
-- Displaying cost estimates and charts
-- Displaying Top 3 Model Alternatives
+- Main dashboard interface.
+- Workload creation, editing, and deletion.
+- Provider and model selection.
+- Quality requirement selection.
+- Workload persistence.
+- Displaying cost estimates and charts.
+- Displaying top model alternatives.
+- Integrating the contact form.
 
 ### data/models.ts
 
-Contains the model catalog, provider names, manually assigned model tiers and configured token prices.
+Contains:
+- Model identifiers and names.
+- Provider information.
+- Manually assigned model tiers.
+- Configured input and output token prices.
+- Pricing verification status.
+- Current and legacy model status.
 
 ### costEngine.ts
 
 Calculates:
-- Input token costs
-- Output token costs
-- Total monthly cost
-- Estimated batch savings
-- Estimated prompt caching savings
+- Input token costs.
+- Output token costs.
+- Total monthly cost.
+- Estimated batch savings.
+- Estimated prompt caching savings.
 
 ### optimizer.ts
 
 Provides:
-- Same-provider lower-tier model recommendations
-- Quality-tier filtering
-- Top 3 lower-cost model alternatives across supported providers
-- Monthly and annual savings estimates
+- Model recommendation logic.
+- Quality-tier filtering.
+- Lower-cost model alternatives.
+- Monthly and annual savings estimates.
 
-Alternative recommendations use configured prices and manually assigned quality tiers. They are estimates, not verified quality benchmarks.
+Recommendations use configured prices and manually assigned model tiers. They are estimates, not independently verified quality benchmarks.
 
 ### intakeSchema.ts
 
-Uses Zod to validate structured workload intake data, including required fields, numeric values and percentage limits.
+Uses Zod to validate structured workload intake data, including required fields, numeric values, and percentage limits.
 
-This module provides schema validation only; live LLM-powered intake is not connected.
+This module provides schema validation only. Live LLM-powered natural-language intake is not connected.
 
-## 5. Data Persistence
+### LeadForm.tsx
 
-The prototype uses browser LocalStorage.
+Provides the frontend contact form.
+
+Responsibilities:
+- Collecting name, email, and message.
+- Sending form data to the backend using an HTTP POST request.
+- Displaying the API response.
+- Clearing fields after successful validation.
+
+## 5. Backend Architecture
+
+The backend is built using Node.js, Express, and TypeScript.
+
+### server/src/index.ts
+
+Responsible for:
+- Initializing the Express application.
+- Loading environment variables.
+- Configuring Helmet and CORS.
+- Parsing JSON request bodies.
+- Applying API rate limiting.
+- Registering backend routes.
+- Providing a health-check endpoint.
+
+### server/src/leads.ts
+
+Handles contact form submissions through:
+
+`POST /api/leads`
+
+Responsibilities:
+- Applying submission rate limiting.
+- Validating incoming form data.
+- Returning success or validation error responses.
+
+### server/src/leadSchema.ts
+
+Defines the Zod validation schema for:
+- Name.
+- Email.
+- Company.
+- Message.
+
+Invalid submissions receive a structured validation error response.
+
+### server/src/db.ts
+
+Contains a MongoDB connection helper using Mongoose. Persistent database integration is not currently active in the running backend.
+
+## 6. Data Persistence
+
+The frontend uses browser LocalStorage.
 
 Workloads are saved under:
 
 `tokentrim-workloads`
 
-Data remains available after a browser refresh on the same browser and device.
+Data remains available after refreshing the browser on the same browser and device.
 
-Fallback defaults are applied when older saved workload records do not contain newer optional fields.
+The backend currently validates lead submissions but does not permanently store them in a database.
 
-## 6. Testing
+## 7. API Endpoints
 
-Vitest tests cover 8 test cases across 2 test files.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/health` | Check backend availability |
+| POST | `/api/leads` | Validate contact form submissions |
 
-Cost engine tests cover:
-- Standard cost calculation
-- Zero request handling
-- Unknown model handling
-- Batch savings calculation
-- Cache savings calculation
-- Batch eligibility percentage limits
+The backend uses environment variables for configuration. Secret values are stored locally in `.env` and excluded from Git using `.gitignore`.
 
-Intake schema tests cover:
-- Valid structured JSON acceptance
-- Invalid data and missing required fields rejection
+## 8. Testing
 
-Latest local test result: 8 tests passed, 0 failed.
+Vitest tests cover eight test cases across two test files.
 
-## 7. Current Limitations
+### Cost Engine Tests
+- Standard cost calculation.
+- Zero request handling.
+- Unknown model handling.
+- Batch savings calculation.
+- Cache savings calculation.
+- Batch eligibility percentage limits.
 
-- No production backend is connected yet.
-- No database-backed lead capture.
-- No transactional email integration.
-- No live LLM-powered natural-language intake.
-- No public shareable report backend.
+### Intake Schema Tests
+- Valid structured JSON acceptance.
+- Invalid data and missing required fields rejection.
+
+Latest local test result: eight tests passed, zero failed.
+
+Frontend and backend production builds have also completed successfully.
+
+## 9. Current Limitations
+
+- Database persistence is not active.
+- Lead submissions are validated but not permanently stored.
+- Transactional email delivery is not implemented.
+- Live LLM-powered natural-language intake is not connected.
+- Public shareable report functionality is not implemented.
+- Production deployment is pending.
 - Pricing and discount assumptions require independent verification.
 - Model quality tiers are manually assigned and are not verified benchmarks.
-- LocalStorage is not shared across devices.
+- LocalStorage data is not shared across devices.
 
-## 8. Future Architecture
+## 10. Future Architecture
 
 A production version could introduce:
-- Node.js backend API
-- PostgreSQL or Supabase database
-- LLM-powered workload intake with schema validation
-- Resend transactional email
-- Rate limiting and usage controls
-- Public report sharing with privacy protection
-- Verified model benchmark data and regularly updated pricing
-- Dynamic Open Graph and Twitter metadata
+- MongoDB or PostgreSQL for persistent data storage.
+- LLM-powered workload intake with schema validation.
+- Transactional email integration using a provider such as Resend.
+- Public report sharing with privacy protection.
+- Verified model benchmark data.
+- Regularly updated official pricing.
+- Dynamic Open Graph and Twitter metadata.
+- Production monitoring and stronger integration testing.
+
