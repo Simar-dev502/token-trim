@@ -165,6 +165,7 @@ const topAlternatives = workloads.map((workload) => ({
   const optimizedCost = Math.max(0, currentCost - savings);
 
   const getAvailableModels = (provider: string) =>
+
     models.filter((model) => model.provider === provider);
 
   const formatCurrency = (amount: number) =>
@@ -582,10 +583,12 @@ const topAlternatives = workloads.map((workload) => ({
                       }
                     >
                       {availableModels.map((model) => (
-                        <option key={model.id} value={model.name}>
-                          {model.name} ({model.tier})
-                        </option>
-                      ))}
+  <option key={model.id} value={model.name}>
+    {model.name} ({model.tier}) -{" "}
+    {model.status === "current" ? "Current" : "Legacy"}
+    {!model.pricingVerified ? " | Pricing unverified" : ""}
+  </option>
+))}
                     </select>
                   </label>
 
