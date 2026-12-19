@@ -1,0 +1,20 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17152f"/>
+      <stop offset="100%" stop-color="#35236e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="100" r="180" fill="#654bd9" opacity=".18"/>
+  <circle cx="110" cy="580" r="180" fill="#9b8afb" opacity=".12"/>
+  <rect x="90" y="80" width="75" height="75" rx="18" fill="#8065ed"/>
+  <path d="M130 94 L111 126 H128 L119 145 L148 112 H130 Z" fill="white"/>
+  <text x="190" y="137" font-family="Arial,sans-serif" font-size="44" font-weight="bold" fill="white">TokenTrim</text>
+  <text x="90" y="275" font-family="Arial,sans-serif" font-size="64" font-weight="bold" fill="white">Optimize Your AI Spending.</text>
+  <text x="90" y="345" font-family="Arial,sans-serif" font-size="30" fill="#d5cdfb">Understand costs. Discover smarter model choices.</text>
+  <rect x="90" y="415" width="390" height="78" rx="14" fill="#8065ed"/>
+  <text x="125" y="464" font-family="Arial,sans-serif" font-size="27" font-weight="bold" fill="white">LLM COST INTELLIGENCE</text>
+  <text x="90" y="560" font-family="Arial,sans-serif" font-size="22" fill="#c4bbeb">Shareable Cost Optimization Reports</text>
+</svg>
