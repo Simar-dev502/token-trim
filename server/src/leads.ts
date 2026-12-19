@@ -2,10 +2,11 @@
 import { Router } from "express";
 import { rateLimit } from "express-rate-limit";
 import { leadSchema } from "./leadSchema.js";
+import Lead from "./leadModel.js";
+import { sendLeadConfirmation } from "./emailService.js";
 
 const router = Router();
 
-// Maximum 5 lead submissions per IP in 1 hour
 const leadLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
   limit: 5,
@@ -17,7 +18,7 @@ const leadLimiter = rateLimit({
   },
 });
 
-router.post("/", leadLimiter, (req, res) => {
+router.post("/", leadLimiter, async (req, res) => {
   const result = leadSchema.safeParse(req.body);
 
   if (!result.success) {
@@ -31,19 +32,37 @@ router.post("/", leadLimiter, (req, res) => {
     });
   }
 
-  // Temporary in-memory response.
-  // Persistent database storage will be added separately.
-  return res.status(201).json({
-    success: true,
-    message: "Lead information validated successfully.",
-    lead: {
-      name: result.data.name,
-      email: result.data.email,
-      company: result.data.company,
-      message: result.data.message,
-    },
-  });
+  try {
+    // Save lead in MongoDB first
+    const lead = await Lead.create(result.data);
+
+    // Send confirmation email
+    let emailSent = false;
+
+    try {
+      await sendLeadConfirmation(
+        result.data.email,
+        result.data.name
+      );
+      emailSent = true;
+    } catch (emailError) {
+      console.error("Confirmation email failed:", emailError);
+    }
+
+    return res.status(201).json({
+      success: true,
+      message: "Your information has been submitted successfully.",
+      leadId: lead._id,
+      emailSent,
+    });
+  } catch (error) {
+    console.error("Lead save error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to save your information. Please try again.",
+    });
+  }
 });
 
 export default router;
-

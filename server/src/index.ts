@@ -1,10 +1,14 @@
-import leadsRouter from "./leads.js";
+
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
+import leadsRouter from "./leads.js";
 import { connectDB } from "./db.js";
+import dns from "node:dns";
+
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 const app = express();
 
 const PORT = Number(process.env.PORT) || 5000;
@@ -39,6 +43,7 @@ const apiLimiter = rateLimit({
 
 app.use("/api", apiLimiter);
 app.use("/api/leads", leadsRouter);
+
 // Health check
 app.get("/api/health", (_req, res) => {
   res.status(200).json({
@@ -56,6 +61,7 @@ app.use((_req, res) => {
   });
 });
 
+// Start server only after successful database connection
 async function startServer() {
   try {
     await connectDB();
@@ -69,6 +75,4 @@ async function startServer() {
   }
 }
 
-app.listen(PORT, () => {
-  console.log(`TokenTrim API running at http://localhost:${PORT}`);
-});
+startServer();
