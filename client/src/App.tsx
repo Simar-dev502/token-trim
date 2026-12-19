@@ -178,7 +178,7 @@ function Dashboard() {
     setShareUrl("");
 
     try {
-      const response = await fetch("http://localhost:5000/api/reports", {
+       const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/reports`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -207,8 +207,8 @@ function Dashboard() {
         );
       }
 
-      const url = `http://localhost:5000/r/${encodeURIComponent(data.shareId)}`;
-      
+      const url = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/r/${encodeURIComponent(data.shareId)}`;
+
 
       setShareUrl(url);
     } catch (error) {
