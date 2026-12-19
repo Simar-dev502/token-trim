@@ -237,12 +237,53 @@ function Dashboard() {
   return (
     <div className="app">
       <aside className="sidebar">
-        <div className="brand">
-          <div className="brand-icon">
-            <Zap size={22} />
-          </div>
-          <span>TokenTrim</span>
-        </div>
+       <div className="brand">
+  <div className="brand-icon">
+    <svg
+      width="38"
+      height="38"
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-label="TokenTrim logo"
+      role="img"
+    >
+      <defs>
+        <linearGradient id="tokenGradient" x1="4" y1="4" x2="44" y2="44">
+          <stop offset="0%" stopColor="#654bd9" />
+          <stop offset="100%" stopColor="#168cce" />
+        </linearGradient>
+      </defs>
+
+      <path
+        d="M8 10H39L34 17H13V39L7 43V16L8 10Z"
+        fill="url(#tokenGradient)"
+      />
+      <path
+        d="M16 25H22V37H16V25Z"
+        fill="#19b99a"
+      />
+      <path
+        d="M25 20H31V37H25V20Z"
+        fill="#19b99a"
+      />
+      <path
+        d="M34 14H40V37H34V14Z"
+        fill="#19b99a"
+      />
+      <path
+        d="M5 29C12 20 23 12 41 9"
+        stroke="url(#tokenGradient)"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  </div>
+
+  <span className="brand-name">
+    Token<span>Trim</span>
+  </span>
+</div>
 
         <p className="nav-label">WORKSPACE</p>
         <div className="nav-item active">Dashboard</div>
