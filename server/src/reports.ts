@@ -1,5 +1,5 @@
 
-import { Router } from "express";
+import { Router, type Request, type Response } from "express";
 import { rateLimit } from "express-rate-limit";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
@@ -38,7 +38,7 @@ const createReportLimiter = rateLimit({
 });
 
 // Create a shareable report
-router.post("/", createReportLimiter, async (req, res) => {
+router.post("/", createReportLimiter, async (req: Request, res: Response) => {
   const result = reportSchema.safeParse(req.body);
 
   if (!result.success) {
@@ -77,7 +77,7 @@ router.post("/", createReportLimiter, async (req, res) => {
 });
 
 // Get a public report using its share ID
-router.get("/:shareId", async (req, res) => {
+router.get("/:shareId", async (req: Request, res: Response) => {
   try {
     const report = await Report.findOne({
       shareId: req.params.shareId,
