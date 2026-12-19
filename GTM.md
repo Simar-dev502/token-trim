@@ -1,71 +1,94 @@
-# TokenTrim – Go-To-Market Strategy
+# TokenTrim — Go-To-Market Strategy
 
-## 1. Target Audience
+## 1. Target Customer
 
-TokenTrim targets startups, SaaS companies, AI product teams, and developers who use Large Language Models (LLMs) in their applications.
+TokenTrim targets early-stage SaaS startups, AI application developers, and engineering teams that use LLM APIs in their products.
 
-These users may have multiple AI workloads and need a simple way to understand their monthly API spending.
+The primary customer profiles are:
 
-## 2. Problem
+- **AI Engineers:** Developers responsible for integrating and maintaining LLM APIs.
+- **Founders / CTOs:** Technical founders of pre-seed and seed-stage startups managing infrastructure costs.
+- **Backend Developers:** Engineers working on AI-powered applications with multiple API workloads.
 
-LLM applications can become expensive as request volume increases. Teams may use expensive models for tasks that do not always require the highest capability.
+The initial focus is on small teams that do not have dedicated FinOps or AI infrastructure specialists.
 
-Other cost-saving opportunities, such as prompt caching, batch processing, and model selection, can be difficult to compare manually.
+## 2. When Customers Need TokenTrim
+
+A customer may need TokenTrim when:
+
+- Their monthly LLM API bill increases unexpectedly.
+- They are preparing to launch an AI feature and need a cost estimate.
+- They are comparing expensive and affordable models.
+- They want to understand whether batch processing or prompt caching could reduce spending.
+- They need to estimate the financial impact of increasing API request volume.
+
+TokenTrim aims to make these comparisons easier through workload-based cost estimates.
 
 ## 3. Value Proposition
 
-TokenTrim aims to help teams estimate LLM spending and explore potential cost-saving opportunities through a simple dashboard.
+TokenTrim helps developers understand their potential LLM spending before costs become difficult to manage.
 
-Its main value propositions are:
+Its proposed value includes:
 
-- Estimate monthly and annual LLM costs.
-- Compare model pricing across providers.
-- Identify possible lower-cost model alternatives.
-- Estimate potential batch and caching savings.
-- Present recommendations in an understandable format.
+- Estimating monthly and annual LLM costs.
+- Comparing configured model prices across providers.
+- Identifying possible lower-cost model alternatives.
+- Estimating potential batch and caching savings.
+- Presenting cost information through a simple dashboard.
+
+The estimates are indicative and depend on configured pricing and assumptions.
 
 ## 4. Customer Acquisition Channels
 
 ### Developer Communities
-Share the project in developer communities, GitHub, and relevant technical forums.
+Share useful educational content and the project with developers in:
+- Reddit communities such as r/LocalLLaMA and r/MachineLearning.
+- Hacker News.
+- GitHub developer communities.
+- Relevant AI and startup communities on LinkedIn.
+
+Community participation will focus on useful technical discussions rather than promotional spam.
 
 ### Content Marketing
-Publish educational content about LLM pricing, token usage, and cost optimization.
+Publish short posts explaining:
+- How LLM API pricing works.
+- Input versus output token costs.
+- How model selection affects spending.
+- When caching and batch processing may help.
 
 ### Direct Outreach
-Contact small AI startups and SaaS developers to understand their LLM cost-management challenges.
+Contact AI engineers, technical founders, and backend developers at early-stage startups to request product feedback and understand their cost-management workflows.
 
-### Product Demonstrations
-Share a demo showing how different workloads affect estimated monthly costs.
+### Meterline Channel
+Explore opportunities to share TokenTrim with Meterline's relevant developer, startup, and technical audience through a product demonstration or project showcase, subject to approval.
 
-## 5. Initial Launch Strategy
+## 5. First 100 Users in 30 Days
 
-Start with a small group of developers and startup teams.
+The following is a proposed acquisition target, not an achieved result.
 
-The initial launch should focus on:
-1. Collecting feedback on the dashboard.
-2. Understanding which cost-saving recommendations are useful.
-3. Improving pricing accuracy.
-4. Making the workload intake process easier.
-5. Measuring whether users return to the product.
+- **Week 1:** Prepare the deployment, improve onboarding, and share the project with 15–20 relevant developers for feedback.
+- **Week 2:** Publish educational posts and participate in developer communities. Target 25 additional users.
+- **Week 3:** Conduct direct outreach to AI startups and technical founders. Target 30 additional users.
+- **Week 4:** Share product improvements, request referrals, and conduct another outreach round. Target the remaining 25–30 users.
 
-## 6. Success Metrics
+No paid advertising budget is assumed. The strategy relies on organic distribution, direct outreach, and community participation.
 
-Initial metrics may include:
-- Number of website visitors.
+## 6. Week-One Metrics
+
+The initial launch will track:
+
+- Number of visitors reaching the application.
+- Number of users adding at least one workload.
 - Number of completed cost analyses.
-- Number of returning users.
-- Number of users who request a report.
-- User feedback and recommendation engagement.
+- Number of users returning to the application.
+- Number of feedback responses received.
 
-These are proposed metrics, not actual product results.
+The first priority is to understand whether users can successfully create workloads and interpret the cost estimates.
 
 ## 7. Future Opportunities
 
-Potential future features include team accounts, downloadable reports, integrations with LLM providers, automated usage imports, and advanced cost analytics.
+Potential improvements include team accounts, downloadable reports, automated usage imports, provider integrations, and advanced cost analytics.
 
 ## 8. Current Limitations
 
-TokenTrim is currently a prototype. Customer acquisition, paid subscriptions, production lead capture, and real customer validation have not yet been implemented.
-
-The proposed strategy will be tested after a working deployable product is available.
+TokenTrim is currently a development prototype. The acquisition strategy, 100-user target, and proposed channels have not yet been validated through a live launch. Paid subscriptions, production lead storage, and real customer validation remain future work.

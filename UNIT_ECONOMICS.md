@@ -2,88 +2,109 @@
 
 ## 1. Business Model
 
-TokenTrim is planned as a SaaS product for developers, startups, and companies that use Large Language Models in their applications.
+TokenTrim is planned as a SaaS product for developers, AI engineers, and startups that use Large Language Models in their applications.
 
-The initial product can offer a free plan with basic cost estimation. Paid plans may provide advanced reports, saved workloads, team collaboration, and usage analytics.
+The proposed business model includes three plans:
 
-These plans are proposed business ideas, not currently active subscriptions.
+- **Free:** Basic workload creation, monthly cost estimation, and model comparisons.
+- **Pro:** Advanced optimization reports, saved workloads, and detailed cost breakdowns.
+- **Team:** Shared workspaces, team-level analytics, and collaborative cost monitoring.
 
-## 2. Potential Revenue Streams
+Pricing has not been finalized because customer research and willingness-to-pay validation are still pending.
 
-### Free Plan
-- Basic workload creation.
-- Monthly cost estimation.
-- Basic model comparisons.
-- Limited optimization recommendations.
+For planning purposes, a potential average revenue per paying account (ARPA) of **$49 per month** is used in the financial scenario below.
 
-### Pro Plan
-A possible paid plan could include:
-- Multiple saved projects.
-- Advanced cost breakdowns.
-- Downloadable reports.
-- Extended optimization analysis.
+## 2. Customer Value and Revenue Assumptions
 
-### Team Plan
-A future team plan could include:
-- Shared workspaces.
-- Team-level cost reports.
-- Role-based access.
-- Usage monitoring.
+TokenTrim aims to help customers understand LLM spending, compare model costs, and identify possible optimization opportunities.
 
-Pricing will be decided after customer research and product validation.
+Potential customer value includes:
+- Better visibility into monthly AI expenses.
+- Less manual effort when comparing model pricing.
+- More informed decisions about model selection.
+- Identification of possible savings through caching, batching, and model routing.
 
-## 3. Main Cost Categories
+These benefits are product goals, not verified customer outcomes.
 
-The expected operating costs include:
+The following assumptions will be tested through customer interviews and product usage:
 
-| Cost Category | Purpose |
-|---|---|
-| Hosting | Frontend and backend deployment |
-| Database | Store workloads and user information |
-| LLM API | Process natural-language workload descriptions |
-| Email service | Send reports and lead confirmations |
-| Domain | Public product website |
-| Monitoring | Track errors and application performance |
+| Metric | Planning assumption |
+|---|---:|
+| Average monthly revenue per paying account | $49 |
+| Average annual contract value | $588 |
+| Target gross margin | 80% |
+| Estimated monthly service cost per account | $9.80 |
+| Estimated monthly gross profit per account | $39.20 |
 
-The current prototype uses local browser storage and does not yet incur these planned production service costs.
+These are illustrative targets, not measured financial results.
 
-## 4. Cost-Control Strategy
+## 3. Customer Acquisition Cost (CAC)
 
-TokenTrim should control its own operating expenses by:
+TokenTrim will initially focus on organic and low-cost acquisition channels.
 
-- Setting request limits for free users.
-- Applying rate limits to API endpoints.
-- Limiting input size.
-- Setting a maximum daily LLM API budget of $5.
-- Caching repeated operations where appropriate.
-- Monitoring hosting and database usage.
+| Channel | Estimated CAC per paying customer |
+|---|---:|
+| Developer communities | $20 |
+| Content marketing and SEO | $35 |
+| Meterline distribution opportunity | $50 |
+| Direct outreach | $120 |
 
-The $5 daily API budget is a proposed safeguard, not an active configured limit.
+These estimates are working assumptions. Actual CAC will be calculated after tracking marketing expenses and acquired paying customers.
 
-## 5. Illustrative Revenue Scenario
+## 4. Conversion Funnel Assumptions
 
-For planning purposes, consider a hypothetical scenario:
+An initial funnel will help measure whether free users become paying customers.
 
-- 100 paying customers.
-- Monthly subscription price: $10.
-- Monthly subscription revenue: $1,000.
+For an illustrative monthly funnel:
 
-This is an illustrative calculation, not actual revenue or a sales forecast.
+- 1,000 visitors generate interest in TokenTrim.
+- 200 visitors create or view a cost report.
+- 40 qualified users book or request a product discussion.
+- 8 users convert into paying customers.
 
-Actual profitability would depend on hosting, database, email, LLM API, payment processing, and customer acquisition costs.
+This represents:
+- Visitor-to-report conversion: 20%.
+- Report-to-call conversion: 20%.
+- Call-to-paying conversion: 20%.
 
-## 6. Key Business Metrics
+These are target conversion rates, not actual measured results.
 
-The product should track:
-- Monthly recurring revenue (MRR).
+## 5. Path to $1 Million ARR in 18 Months
+
+A hypothetical growth target is to reach approximately $1 million in annual recurring revenue (ARR).
+
+At an assumed average monthly revenue of $49 per paying account:
+
+- Required paying accounts: approximately 1,701.
+- Monthly recurring revenue: approximately $83,349.
+- Annual recurring revenue: approximately $1,000,188.
+
+The growth strategy would involve:
+
+1. Months 1–3: Validate the problem through customer interviews and acquire early users.
+2. Months 4–6: Improve onboarding, reporting, and conversion based on feedback.
+3. Months 7–12: Expand through developer communities, content, and partnerships.
+4. Months 13–18: Improve retention, introduce team features, and scale customer acquisition.
+
+This is an ambitious planning scenario, not a prediction or commitment. It depends on product-market fit, pricing validation, retention, and acquisition performance.
+
+## 6. Operating Costs and Cost Control
+
+Expected operating costs include hosting, database services, LLM API usage, email delivery, domain registration, monitoring, and payment processing.
+
+The prototype currently uses browser local storage and does not yet have active subscriptions, payment processing, or production infrastructure.
+
+Potential cost controls include API rate limits, input-size restrictions, caching, and a proposed maximum daily LLM API budget of $5. This budget is not currently configured.
+
+## 7. Key Business Metrics and Next Steps
+
+The business should monitor:
+
+- Monthly recurring revenue (MRR) and ARR.
 - Customer acquisition cost (CAC).
 - Customer lifetime value (LTV).
 - Monthly churn rate.
 - Gross margin.
-- Average operating cost per active user.
+- Report-to-call and call-to-paying conversion rates.
 
-## 7. Current Status and Future Work
-
-TokenTrim is currently a prototype. Payment processing, subscriptions, production infrastructure, and actual customer revenue are not implemented.
-
-The next business milestone is to validate customer demand, estimate real operating costs, and test willingness to pay before launching paid plans.
+The next milestone is to conduct real customer interviews, validate willingness to pay, measure acquisition costs, and test whether customers receive enough value to justify a paid subscription.

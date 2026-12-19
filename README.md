@@ -4,6 +4,10 @@
 
 TokenTrim is a web-based LLM Cost Optimizer built with React, TypeScript, and Express. It helps users estimate monthly LLM API costs, compare configured models, manage workloads, and explore potential cost-saving opportunities.
 
+**Repository:** [GitHub — TokenTrim](https://github.com/Simar-dev502/token-trim)
+
+**Deployment:** Pending
+
 ## Features
 
 ### Cost Optimization
@@ -12,6 +16,7 @@ TokenTrim is a web-based LLM Cost Optimizer built with React, TypeScript, and Ex
 - Model recommendations based on configured pricing and quality tiers.
 - Illustrative batch processing and prompt caching savings.
 - Monthly cost breakdown and visual cost comparison charts.
+- Top model alternatives for workload optimization.
 
 ### Workload Management
 - Add, edit, and delete workloads.
@@ -28,10 +33,14 @@ TokenTrim is a web-based LLM Cost Optimizer built with React, TypeScript, and Ex
 - Backend health-check endpoint.
 - React contact form connected to the backend API.
 
+**Current scope:** Lead submissions are validated by the API but are not yet permanently stored or sent through transactional email.
+
 ### Testing and Build
 - Eight automated tests using Vitest.
-- Cost-engine and intake-schema validation tests.
-- TypeScript production builds.
+- Six cost-engine tests.
+- Two intake-schema validation tests.
+- Frontend TypeScript production build.
+- Backend TypeScript build.
 - GitHub Actions CI workflow.
 
 ## Tech Stack
@@ -45,6 +54,7 @@ TokenTrim is a web-based LLM Cost Optimizer built with React, TypeScript, and Ex
 | Recharts | Cost visualization |
 | Lucide React | Icons |
 | Express.js | Backend REST API |
+| Mongoose | MongoDB connection layer |
 | Zod | Input and schema validation |
 | Helmet | Backend security headers |
 | express-rate-limit | API rate limiting |
@@ -98,7 +108,6 @@ token-trim/
 ## Getting Started
 
 ### Prerequisites
-
 - Node.js
 - npm
 - Git
@@ -126,20 +135,20 @@ http://localhost:5173
 
 ### 3. Start the backend
 
-Open a second terminal:
+Open a second terminal from the project root:
 
 ```bash
-cd token-trim/server
+cd server
 npm install
 ```
 
-Create your local environment file using the example:
+Create a local environment file:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Configure the required environment values in `server/.env`.
+Configure the environment values in `server/.env`.
 
 Start the backend:
 
@@ -153,7 +162,18 @@ The backend normally runs at:
 http://localhost:5000
 ```
 
-### 4. Verify the backend
+### 4. Environment Variables
+
+| Variable | Purpose | Default / Requirement |
+|---|---|---|
+| `PORT` | Backend server port | Defaults to `5000` |
+| `NODE_ENV` | Runtime environment | Defaults to `development` |
+| `CLIENT_URL` | Allowed frontend origin for CORS | Defaults to `http://localhost:5173` |
+| `MONGODB_URI` | MongoDB connection URI | Configure when using the database connection |
+
+Never commit real credentials or `.env` files to GitHub.
+
+### 5. Verify the backend
 
 Open:
 
@@ -161,7 +181,7 @@ Open:
 http://localhost:5000/api/health
 ```
 
-Expected response:
+Expected development response:
 
 ```json
 {
@@ -179,7 +199,7 @@ From the client directory:
 npm run test -- --run
 ```
 
-Expected current result:
+Latest recorded result:
 
 - Cost engine tests: 6 passed.
 - Intake schema tests: 2 passed.
@@ -203,7 +223,7 @@ npm run build
 
 ## Cost Calculation
 
-TokenTrim estimates monthly costs using:
+TokenTrim estimates monthly costs using the following formulas.
 
 **Input Cost**
 
@@ -229,7 +249,24 @@ The application currently uses deterministic pricing calculations and tier-based
 - Prompt caching uses an illustrative 90% discount assumption.
 - Batch and caching estimates are calculated separately to avoid double counting.
 
-These are configurable estimates, not guaranteed provider discounts.
+These are configurable estimates, not guaranteed provider discounts or measured production savings.
+
+## Engineering Trade-offs
+
+### 1. React and Vite instead of a full-stack framework
+React with Vite was selected to keep the frontend setup simple and focus on the cost calculation experience. The backend is maintained separately using Express.
+
+### 2. LocalStorage instead of user accounts and cloud persistence
+LocalStorage makes workload management available without authentication or database setup. The trade-off is that workloads are tied to the user's browser.
+
+### 3. Deterministic optimization instead of live AI recommendations
+Rule-based calculations make the current results predictable and easier to test. However, they do not provide real-time AI reasoning or benchmark-based recommendations.
+
+### 4. Configured pricing and illustrative discounts
+A manually maintained model catalog allows cost comparisons across providers. The trade-off is that pricing and model tiers require independent verification, and illustrative discounts may not match actual provider billing.
+
+### 5. Validated lead API instead of a complete lead-management system
+The Express API validates incoming lead submissions and applies rate limiting. Database persistence and transactional email are not yet implemented, so the current API should not be treated as a complete lead-management service.
 
 ## Current Limitations
 
@@ -239,7 +276,7 @@ TokenTrim is a working development prototype, not yet a production-ready service
 - Model tiers are manually configured and are not benchmark-validated.
 - Batch and caching discounts use illustrative assumptions.
 - Workloads are saved in browser LocalStorage.
-- Lead submissions are validated by the backend but are not permanently stored in a database.
+- Lead submissions are validated but are not permanently stored in a database.
 - Transactional email delivery is not implemented.
 - Natural-language workload intake is not connected to a live LLM API.
 - Public shareable reports are not implemented.
@@ -260,7 +297,7 @@ See [PRICING_SOURCES.md](PRICING_SOURCES.md) for pricing assumptions and limitat
 
 ## Future Improvements
 
-- Persistent database integration.
+- Persistent database integration for lead submissions.
 - LLM-powered natural-language workload intake.
 - Verified model benchmarks and pricing.
 - Transactional email notifications.
